@@ -1,0 +1,18 @@
+﻿# Рабочие базы данных
+*.sqlite
+*.sqlite3
+*.db
+
+# Секретные настройки
+config.php
+.env
+.env.*
+!.env.example
+
+# Журналы и временные файлы
+*.log
+*.tmp
+*.bak
+
+# Сессии
+sessions/

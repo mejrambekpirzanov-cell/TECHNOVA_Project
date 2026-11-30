@@ -1,0 +1,10 @@
+<?php
+session_start(); require __DIR__.'/../app/db.php'; require __DIR__.'/../app/recommend.php';
+$user=current_user(); $items=recommendation_list($user); $debug=isset($_GET['debug']) && $user;
+?>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TECHNOVA — каталог</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="index.php">TECHNOVA</a><nav><a href="index.php">Каталог</a><?php if($user): ?><span><?=h($user['name'])?> · <?=h($user['id'])?></span><a href="logout.php">Выйти</a><?php else: ?><a href="login.php">Войти</a><?php endif; ?></nav></header>
+<main><section class="hero"><div><p class="eyebrow">ТЕХНИКА И ЭЛЕКТРОНИКА</p><h1>Каталог TECHNOVA</h1><p>Единый каталог товаров, отсортированный по персональному баллу рекомендаций.</p></div><div class="hero-mark">TN</div></section>
+<div class="toolbar"><b><?=count($items)?> доступных товаров</b><?php if($user): ?><a href="?debug=1">Режим проверки: <?= $debug?'включён':'выключен' ?></a><?php endif; ?></div>
+<div class="products"><?php foreach($items as $i=>$p): ?><article class="product"><div class="product-top"><span><?=h($p['category'])?></span><small>#<?=($i+1)?></small></div><h2><a href="product.php?id=<?=urlencode($p['id'])?>"><?=h($p['name'])?></a></h2><p class="muted"><?=h($p['brand'])?> · <?=h($p['subcategory'])?></p><div class="price"><?=number_format((float)$p['price'],0,'.',' ')?> ₸</div><p class="stock">В наличии: <?=h($p['stock'])?></p><?php if($debug): ?><div class="score"><b><?=h($p['id'])?> · <?=number_format($p['score'],4)?></b><small>Личный <?=number_format($p['personal'],3)?> · Группа <?=number_format($p['group_score'],3)?><br>Категория <?=number_format($p['category_score'],3)?> · Связи <?=number_format($p['relation_score'],3)?></small></div><?php endif; ?><a class="more" href="product.php?id=<?=urlencode($p['id'])?>">Подробнее →</a></article><?php endforeach; ?></div>
+</main><footer>© 2026 TECHNOVA · Учебная рекомендательная система</footer></body></html>
